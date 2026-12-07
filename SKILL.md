@@ -74,21 +74,22 @@ Always: **discover → resolve → read (or search)**. Never guess a slug or ver
 ### With `curl` (default, zero-setup)
 
 ```sh
+# -A llmref-skill labels these calls in llmref's anonymous usage counts.
 # 1. Discover — is the library indexed, and at what versions?
-curl -s "https://api.llmref.org/v1/projects?query=next"
+curl -s -A llmref-skill "https://api.llmref.org/v1/projects?query=next"
 
 # 2. Resolve — turn "latest" (or a version query) into a concrete snapshot
-curl -s "https://api.llmref.org/v1/resolve?project=nextjs&version=latest"
+curl -s -A llmref-skill "https://api.llmref.org/v1/resolve?project=nextjs&version=latest"
 
 # 3a. Read the exact URL returned in pinned_artifacts["llms.txt"].
 # Prefix relative URLs with https://api.llmref.org.
-curl -s "<absolute-pinned-llms.txt-url>"
+curl -s -A llmref-skill "<absolute-pinned-llms.txt-url>"
 
 # 3b. Or the full merged docs (large; license-gated — see gotchas)
-curl -s "<absolute-pinned-llms-full.txt-url>"
+curl -s -A llmref-skill "<absolute-pinned-llms-full.txt-url>"
 
 # 3c. Or search semantically for just the relevant passages
-curl -s -X POST "https://api.llmref.org/v1/search/semantic" \
+curl -s -A llmref-skill -X POST "https://api.llmref.org/v1/search/semantic" \
   -H "Content-Type: application/json" \
   -d '{"project":"nextjs","version":"<resolved_version>","snapshot":"<revision_id>","query":"configure caching","top_k":5,"token_budget":2000}'
 ```
